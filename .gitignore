@@ -1,0 +1,16 @@
+# Python and Cloudflare Worker folders
+.venv/
+.venv-workers/
+python_modules/
+.wrangler/
+__pycache__/
+
+# Website folders (we will need these later)
+node_modules/
+dist/
+
+# Secrets - never upload these
+.env
+.env.*
+!.env.example
+.dev.vars
