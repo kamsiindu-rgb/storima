@@ -1,0 +1,126 @@
+html {
+    scroll-behavior: smooth;
+  }
+  
+  section[id] {
+    scroll-margin-top: 80px;
+  }
+  
+  /* Pricing */
+  .plan-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  
+  .plan-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    border: 1px solid var(--lavender-dark);
+    border-radius: 20px;
+    padding: 28px 24px;
+    text-align: center;
+  }
+  
+  .plan-popular {
+    border: 2px solid var(--purple);
+    box-shadow: 0 8px 24px rgba(91, 46, 166, 0.15);
+  }
+  
+  .plan-badge {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--yellow);
+    color: var(--ink);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 999px;
+  }
+  
+  .plan-space {
+    margin: 4px 0;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--purple);
+  }
+  
+  .plan-note {
+    flex: 1;
+    margin: 0 0 20px;
+    color: var(--muted);
+  }
+  
+  .plan-card .btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  
+  /* Footer */
+  .footer {
+    background: var(--lavender);
+    padding-top: 40px;
+    padding-bottom: 20px;
+  }
+  
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  
+  .footer-tag {
+    margin: 8px 0 0;
+    color: var(--muted);
+  }
+  
+  .footer-links {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  
+  .footer-links a {
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  
+  .footer-links a:hover {
+    color: var(--purple);
+  }
+  
+  .footer-copy {
+    text-align: center;
+    margin: 32px 0 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  
+  /* Small screens */
+  @media (max-width: 800px) {
+    .plan-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .nav-links {
+      gap: 8px;
+    }
+  
+    .nav-links .btn {
+      padding: 8px 12px;
+      font-size: 0.9rem;
+    }
+  
+    .hero-buttons .btn {
+      width: 100%;
+    }
+  }

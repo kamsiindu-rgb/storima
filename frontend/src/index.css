@@ -25,9 +25,16 @@ body {
 
 h1, h2, h3 {
   margin: 0 0 12px;
-  color: var(--purple);
+  color: var(--ink);
 }
 
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Buttons */
 .btn {
   border: none;
   border-radius: 12px;
@@ -49,4 +56,130 @@ h1, h2, h3 {
 .btn-accent {
   background: var(--yellow);
   color: var(--ink);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--purple);
+  border: 2px solid var(--lavender-dark);
+}
+
+.btn-outline:hover {
+  background: var(--lavender);
+}
+
+/* Top bar */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+  border-bottom: 1px solid var(--lavender-dark);
+}
+
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-links a {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* Hero */
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 40px;
+  align-items: center;
+  padding-top: 72px;
+  padding-bottom: 64px;
+}
+
+.tag {
+  display: inline-block;
+  margin: 0 0 16px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--lavender);
+  color: var(--purple);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  line-height: 1.1;
+}
+
+.hero h1 span {
+  color: var(--purple);
+}
+
+.hero-text {
+  color: var(--muted);
+  font-size: 1.1rem;
+  max-width: 520px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+
+.hero-art {
+  position: relative;
+  height: 340px;
+}
+
+.photo-card {
+  position: absolute;
+  width: 210px;
+  height: 160px;
+  border-radius: 20px;
+  border: 6px solid var(--white);
+  box-shadow: 0 8px 24px rgba(91, 46, 166, 0.18);
+  overflow: hidden;
+}
+
+.card-1 {
+  top: 10px;
+  left: 10px;
+  transform: rotate(-7deg);
+}
+
+.card-2 {
+  top: 90px;
+  right: 10px;
+  transform: rotate(6deg);
+}
+
+.card-3 {
+  bottom: 10px;
+  left: 70px;
+  transform: rotate(-2deg);
+}
+
+/* Small screens */
+@media (max-width: 800px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding-top: 40px;
+  }
+
+  .nav-text {
+    display: none;
+  }
 }
