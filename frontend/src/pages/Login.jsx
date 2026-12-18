@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Logo from "../components/Logo";
 import { supabase } from "../lib/supabase";
+import { deriveFromPassword, unlockVaultKey } from "../lib/crypto";
+import { saveVaultKey } from "../lib/vault";
 
 function Login() {
   const navigate = useNavigate();
@@ -15,18 +17,41 @@ function Login() {
     setError("");
     setLoading(true);
 
-    const { error } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    });
+    try {
+      const { lockKey, loginCode } = await deriveFromPassword(email, password);
+
+      const { error: signInError } = await supabase.auth.signInWithPassword({
+        email,
+        password: loginCode,
+      });
+      if (signInError) throw signInError;
+
+      const { data: keys, error: keyError } = await supabase
+        .from("user_keys")
+        .select("locked_by_password")
+        .maybeSingle();
+      if (keyError) throw keyError;
+
+      if (!keys) {
+        await supabase.auth.signOut();
+        throw new Error(
+          "Your account setup was not finished. Please sign up again with a different email."
+        );
+      }
+
+      const vaultKey = await unlockVaultKey(keys.locked_by_password, lockKey);
+      await saveVaultKey(vaultKey);
+
+      navigate("/dashboard");
+    } catch (err) {
+      if (err.name === "OperationError") {
+        setError("Could not unlock your vault with this password.");
+      } else {
+        setError(err.message || "Something went wrong. Please try again.");
+      }
+    }
 
     setLoading(false);
-
-    if (error) {
-      setError(error.message);
-    } else {
-      navigate("/dashboard");
-    }
   }
 
   return (
@@ -62,7 +87,7 @@ function Login() {
             className="btn btn-primary auth-button"
             disabled={loading}
           >
-            {loading ? "Logging in..." : "Log in"}
+            {loading ? "Unlocking your vault..." : "Log in"}
           </button>
         </form>
 
