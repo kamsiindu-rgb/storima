@@ -1,0 +1,47 @@
+.uploader {
+    margin-bottom: 24px;
+  }
+  
+  .upload-list {
+    list-style: none;
+    margin: 16px 0 0;
+    padding: 0;
+    max-width: 560px;
+  }
+  
+  .upload-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    background: var(--white);
+    border: 1px solid var(--lavender-dark);
+    border-radius: 12px;
+    font-size: 0.95rem;
+  }
+  
+  .upload-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  
+  .upload-note {
+    flex-shrink: 0;
+    color: var(--muted);
+  }
+  
+  .upload-working .upload-note {
+    color: var(--purple);
+  }
+  
+  .upload-done .upload-note {
+    color: #1e7e46;
+    font-weight: 600;
+  }
+  
+  .upload-error .upload-note {
+    color: #c0392b;
+    font-weight: 600;
+  }

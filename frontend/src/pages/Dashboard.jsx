@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Logo from "../components/Logo";
+import Uploader from "../components/Uploader";
+import Gallery from "../components/Gallery";
 import { supabase } from "../lib/supabase";
 import { loadVaultKey, clearVaultKey } from "../lib/vault";
 
@@ -9,6 +11,7 @@ function Dashboard() {
   const [user, setUser] = useState(null);
   const [checking, setChecking] = useState(true);
   const [vaultReady, setVaultReady] = useState(false);
+  const [refreshKey, setRefreshKey] = useState(0);
 
   useEffect(() => {
     supabase.auth.getSession().then(async ({ data }) => {
@@ -60,19 +63,18 @@ function Dashboard() {
       <main className="container dash-main">
         <h2>Welcome to STORIMA</h2>
         <p className="dash-email">You are logged in as {user.email}</p>
-        <p
-          style={{
-            fontWeight: 600,
-            color: vaultReady ? "var(--purple)" : "var(--coral)",
-          }}
-        >
-          {vaultReady
-            ? "Your vault is unlocked and ready."
-            : "Your vault is locked. Please log in again."}
-        </p>
-        <div className="dash-empty">
-          <p>Your photos will appear here soon.</p>
-        </div>
+        {!vaultReady && (
+          <p style={{ fontWeight: 600, color: "var(--coral)" }}>
+            Your vault is locked. Please log out and log in again.
+          </p>
+        )}
+
+        <Uploader
+          userId={user.id}
+          onUploaded={() => setRefreshKey((k) => k + 1)}
+        />
+
+        <Gallery refreshKey={refreshKey} />
       </main>
     </div>
   );
