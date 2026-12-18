@@ -1,0 +1,36 @@
+.dash-loading {
+    text-align: center;
+    margin-top: 80px;
+    color: var(--muted);
+  }
+  
+  .dash-bar {
+    background: var(--white);
+    border-bottom: 1px solid var(--lavender-dark);
+  }
+  
+  .dash-bar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+  }
+  
+  .dash-main {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+  
+  .dash-email {
+    color: var(--muted);
+    margin: 0 0 24px;
+  }
+  
+  .dash-empty {
+    border: 2px dashed var(--lavender-dark);
+    border-radius: 20px;
+    padding: 60px 20px;
+    text-align: center;
+    color: var(--muted);
+    background: var(--white);
+  }

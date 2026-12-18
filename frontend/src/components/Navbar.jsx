@@ -1,15 +1,18 @@
+import { Link } from "react-router-dom";
 import Logo from "./Logo";
 
 function Navbar() {
   return (
     <header className="navbar">
       <div className="container navbar-inner">
-        <Logo size={34} />
+        <Link to="/" style={{ textDecoration: "none" }}>
+          <Logo size={34} />
+        </Link>
         <nav className="nav-links">
           <a href="#features" className="nav-text">Features</a>
           <a href="#pricing" className="nav-text">Pricing</a>
-          <button className="btn btn-outline">Log in</button>
-          <button className="btn btn-primary">Sign up</button>
+          <Link to="/login" className="btn btn-outline">Log in</Link>
+          <Link to="/signup" className="btn btn-primary">Sign up</Link>
         </nav>
       </div>
     </header>
