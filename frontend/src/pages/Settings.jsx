@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Logo from "../components/Logo";
+import PasswordInput from "../components/PasswordInput";
 import { supabase } from "../lib/supabase";
 import {
   deriveFromPassword,
@@ -196,27 +197,24 @@ function Settings() {
           </p>
           <form onSubmit={changePassword}>
             <label>Current password</label>
-            <input
-              type="password"
+            <PasswordInput
               value={currentPw}
               onChange={(e) => setCurrentPw(e.target.value)}
-              required
+              autoComplete="current-password"
             />
 
             <label>New password</label>
-            <input
-              type="password"
+            <PasswordInput
               value={newPw}
               onChange={(e) => setNewPw(e.target.value)}
-              required
+              autoComplete="new-password"
             />
 
             <label>Confirm new password</label>
-            <input
-              type="password"
+            <PasswordInput
               value={confirmPw}
               onChange={(e) => setConfirmPw(e.target.value)}
-              required
+              autoComplete="new-password"
             />
 
             <Message msg={pwMsg} />

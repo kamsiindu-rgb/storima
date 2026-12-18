@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Logo from "../components/Logo";
+import PasswordInput from "../components/PasswordInput";
 import { supabase } from "../lib/supabase";
 import { deriveFromPassword, unlockVaultKey } from "../lib/crypto";
 import { saveVaultKey } from "../lib/vault";
@@ -73,11 +74,10 @@ function Login() {
           />
 
           <label>Password</label>
-          <input
-            type="password"
+          <PasswordInput
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            required
+            autoComplete="current-password"
           />
 
           {error && <p className="auth-error">{error}</p>}

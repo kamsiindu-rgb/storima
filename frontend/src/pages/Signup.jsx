@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Logo from "../components/Logo";
+import PasswordInput from "../components/PasswordInput";
 import { supabase } from "../lib/supabase";
 import {
   deriveFromPassword,
@@ -161,19 +162,17 @@ function Signup() {
           />
 
           <label>Password</label>
-          <input
-            type="password"
+          <PasswordInput
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            required
+            autoComplete="new-password"
           />
 
           <label>Confirm password</label>
-          <input
-            type="password"
+          <PasswordInput
             value={confirm}
             onChange={(e) => setConfirm(e.target.value)}
-            required
+            autoComplete="new-password"
           />
 
           {error && <p className="auth-error">{error}</p>}
